@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile | Scatch</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Remix Icon CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+</head>
+
+<body class="bg-gray-100 text-black font-sans min-h-screen">
+    <!-- Include Navbar -->
+    <%- include("partials/navbar") %>
+
+    <div class="max-w-4xl mx-auto px-6 py-10 space-y-10">
+
+        <!-- Profile Header -->
+        <div class="flex flex-col md:flex-row items-center bg-white shadow-md rounded-lg p-6 gap-6">
+            <div class="w-32 h-32 md:w-40 md:h-40 flex-shrink-0">
+                <img src="<%= user.picture || '/images/uploads/default.png' %>" alt="Profile Picture"
+                    class="w-full h-full object-cover rounded-full border-2 border-blue-500">
+            </div>
+            <div class="flex-1">
+                <h2 class="text-2xl md:text-3xl font-bold"><%= user.fullname %></h2>
+                <p class="text-gray-600 mt-2"><%= user.email %></p>
+                <p class="text-gray-500 mt-1 text-sm">Contact: <%= user.contact || 'Not set' %></p>
+            </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="bg-white shadow-md rounded-lg p-6">
+            <h3 class="text-xl font-semibold mb-4">Recent Orders</h3>
+            <% if(user.orders && user.orders.length > 0) { %>
+                <div class="space-y-4">
+                    <% user.orders.slice(-5).reverse().forEach(order => { %>
+                        <div class="flex justify-between items-center border-b pb-2">
+                            <div>
+                                <p class="font-medium">Order ID: <%= order.id %></p>
+                                <p class="text-gray-600 text-sm">Date: <%= new Date(order.date).toDateString() %></p>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-semibold text-green-600">₹ <%= order.total %></p>
+                                <p class="text-sm text-gray-500"><%= order.status %></p>
+                            </div>
+                        </div>
+                    <% }) %>
+                </div>
+            <% } else { %>
+                <p class="text-gray-500">You have not placed any orders yet.</p>
+            <% } %>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
