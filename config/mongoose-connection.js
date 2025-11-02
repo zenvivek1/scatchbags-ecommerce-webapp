@@ -5,7 +5,7 @@ const config = require('config')
 
 
 mongoose
-.connect(`${config.get("MONGODB_URL")}/scatchbagprojectdb`)
+.connect(process.env.MONGO_URI)
 .then(function(){
     dbgr("MongoDB Connected");
 })
@@ -14,3 +14,8 @@ mongoose
 })
 
 module.exports = mongoose.connection;
+
+
+// mongoose.connect(process.env.MONGO_URI)
+// .then(() => console.log("MongoDB Connected"))
+// .catch(err => console.log(err));
